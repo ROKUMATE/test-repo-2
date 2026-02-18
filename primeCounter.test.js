@@ -1,0 +1,90 @@
+const { isPrime, countPrimes } = require('./primeCounter');
+
+describe('isPrime', () => {
+  test('should return false for numbers less than 2', () => {
+    expect(isPrime(0)).toBe(false);
+    expect(isPrime(1)).toBe(false);
+    expect(isPrime(-5)).toBe(false);
+  });
+
+  test('should return true for prime numbers', () => {
+    expect(isPrime(2)).toBe(true);
+    expect(isPrime(3)).toBe(true);
+    expect(isPrime(5)).toBe(true);
+    expect(isPrime(7)).toBe(true);
+    expect(isPrime(11)).toBe(true);
+    expect(isPrime(13)).toBe(true);
+    expect(isPrime(97)).toBe(true);
+  });
+
+  test('should return false for composite numbers', () => {
+    expect(isPrime(4)).toBe(false);
+    expect(isPrime(6)).toBe(false);
+    expect(isPrime(8)).toBe(false);
+    expect(isPrime(9)).toBe(false);
+    expect(isPrime(100)).toBe(false);
+  });
+});
+
+describe('countPrimes', () => {
+  test('should count primes correctly in small ranges', () => {
+    expect(countPrimes(1, 10)).toBe(4); // 2, 3, 5, 7
+    expect(countPrimes(2, 10)).toBe(4); // 2, 3, 5, 7
+    expect(countPrimes(1, 20)).toBe(8); // 2, 3, 5, 7, 11, 13, 17, 19
+  });
+
+  test('should count primes correctly when a equals b', () => {
+    expect(countPrimes(2, 2)).toBe(1); // 2 is prime
+    expect(countPrimes(7, 7)).toBe(1); // 7 is prime
+    expect(countPrimes(4, 4)).toBe(0); // 4 is not prime
+  });
+
+  test('should count primes in larger ranges', () => {
+    expect(countPrimes(1, 100)).toBe(25);
+    expect(countPrimes(1, 1000)).toBe(168);
+  });
+
+  test('should throw error if a or b are not numbers', () => {
+    expect(() => countPrimes('1', 10)).toThrow('Both a and b must be numbers');
+    expect(() => countPrimes(1, '10')).toThrow('Both a and b must be numbers');
+    expect(() => countPrimes(null, 10)).toThrow('Both a and b must be numbers');
+  });
+
+  test('should throw error if a or b are not integers', () => {
+    expect(() => countPrimes(1.5, 10)).toThrow('Both a and b must be integers');
+    expect(() => countPrimes(1, 10.5)).toThrow('Both a and b must be integers');
+  });
+
+  test('should throw error if a or b are outside valid range', () => {
+    expect(() => countPrimes(0, 10)).toThrow(
+      'Both a and b must be between 1 and 10000',
+    );
+    expect(() => countPrimes(1, 10001)).toThrow(
+      'Both a and b must be between 1 and 10000',
+    );
+    expect(() => countPrimes(-1, 10)).toThrow(
+      'Both a and b must be between 1 and 10000',
+    );
+    expect(() => countPrimes(1, 20000)).toThrow(
+      'Both a and b must be between 1 and 10000',
+    );
+  });
+
+  test('should throw error if a is greater than b', () => {
+    expect(() => countPrimes(10, 5)).toThrow(
+      'a must be less than or equal to b',
+    );
+  });
+
+  test('should handle edge cases at boundaries', () => {
+    expect(countPrimes(1, 1)).toBe(0); // 1 is not prime
+    expect(countPrimes(1, 2)).toBe(1); // Only 2 is prime
+    expect(countPrimes(9999, 10000)).toBe(0); // Neither is prime
+  });
+
+  test('should work with valid maximum range', () => {
+    // This should not throw
+    expect(() => countPrimes(1, 10000)).not.toThrow();
+    expect(countPrimes(10000, 10000)).toBe(0); // 10000 is not prime
+  });
+});
