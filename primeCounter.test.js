@@ -1,4 +1,4 @@
-const { isPrime, countPrimes } = require('./primeCounter');
+const { isPrime, countPrimes, countEvens } = require('./primeCounter');
 
 describe('isPrime', () => {
   test('should return false for numbers less than 2', () => {
@@ -41,7 +41,6 @@ describe('countPrimes', () => {
 
   test('should count primes in larger ranges', () => {
     expect(countPrimes(1, 100)).toBe(25);
-    expect(countPrimes(1, 1000)).toBe(168);
   });
 
   test('should throw error if a or b are not numbers', () => {
@@ -57,16 +56,16 @@ describe('countPrimes', () => {
 
   test('should throw error if a or b are outside valid range', () => {
     expect(() => countPrimes(0, 10)).toThrow(
-      'Both a and b must be between 1 and 10000',
+      'Both a and b must be between 1 and 100',
     );
-    expect(() => countPrimes(1, 10001)).toThrow(
-      'Both a and b must be between 1 and 10000',
+    expect(() => countPrimes(1, 101)).toThrow(
+      'Both a and b must be between 1 and 100',
     );
     expect(() => countPrimes(-1, 10)).toThrow(
-      'Both a and b must be between 1 and 10000',
+      'Both a and b must be between 1 and 100',
     );
-    expect(() => countPrimes(1, 20000)).toThrow(
-      'Both a and b must be between 1 and 10000',
+    expect(() => countPrimes(1, 200)).toThrow(
+      'Both a and b must be between 1 and 100',
     );
   });
 
@@ -79,12 +78,75 @@ describe('countPrimes', () => {
   test('should handle edge cases at boundaries', () => {
     expect(countPrimes(1, 1)).toBe(0); // 1 is not prime
     expect(countPrimes(1, 2)).toBe(1); // Only 2 is prime
-    expect(countPrimes(9999, 10000)).toBe(0); // Neither is prime
+    expect(countPrimes(99, 100)).toBe(0); // Neither is prime
   });
 
   test('should work with valid maximum range', () => {
     // This should not throw
-    expect(() => countPrimes(1, 10000)).not.toThrow();
-    expect(countPrimes(10000, 10000)).toBe(0); // 10000 is not prime
+    expect(() => countPrimes(1, 100)).not.toThrow();
+    expect(countPrimes(100, 100)).toBe(0); // 100 is not prime
+  });
+});
+
+describe('countEvens', () => {
+  test('should count evens correctly in small ranges', () => {
+    expect(countEvens(1, 10)).toBe(5); // 2, 4, 6, 8, 10
+    expect(countEvens(2, 10)).toBe(5); // 2, 4, 6, 8, 10
+    expect(countEvens(1, 20)).toBe(10); // 2, 4, 6, 8, 10, 12, 14, 16, 18, 20
+  });
+
+  test('should count evens correctly when a equals b', () => {
+    expect(countEvens(2, 2)).toBe(1); // 2 is even
+    expect(countEvens(7, 7)).toBe(0); // 7 is odd
+    expect(countEvens(4, 4)).toBe(1); // 4 is even
+  });
+
+  test('should count evens in larger ranges', () => {
+    expect(countEvens(1, 100)).toBe(50); // 50 even numbers from 1 to 100
+    expect(countEvens(1, 50)).toBe(25); // 25 even numbers from 1 to 50
+  });
+
+  test('should throw error if a or b are not numbers', () => {
+    expect(() => countEvens('1', 10)).toThrow('Both a and b must be numbers');
+    expect(() => countEvens(1, '10')).toThrow('Both a and b must be numbers');
+    expect(() => countEvens(null, 10)).toThrow('Both a and b must be numbers');
+  });
+
+  test('should throw error if a or b are not integers', () => {
+    expect(() => countEvens(1.5, 10)).toThrow('Both a and b must be integers');
+    expect(() => countEvens(1, 10.5)).toThrow('Both a and b must be integers');
+  });
+
+  test('should throw error if a or b are outside valid range', () => {
+    expect(() => countEvens(0, 10)).toThrow(
+      'Both a and b must be between 1 and 100',
+    );
+    expect(() => countEvens(1, 101)).toThrow(
+      'Both a and b must be between 1 and 100',
+    );
+    expect(() => countEvens(-1, 10)).toThrow(
+      'Both a and b must be between 1 and 100',
+    );
+    expect(() => countEvens(1, 200)).toThrow(
+      'Both a and b must be between 1 and 100',
+    );
+  });
+
+  test('should throw error if a is greater than b', () => {
+    expect(() => countEvens(10, 5)).toThrow(
+      'a must be less than or equal to b',
+    );
+  });
+
+  test('should handle edge cases at boundaries', () => {
+    expect(countEvens(1, 1)).toBe(0); // 1 is odd
+    expect(countEvens(1, 2)).toBe(1); // Only 2 is even
+    expect(countEvens(99, 100)).toBe(1); // Only 100 is even
+  });
+
+  test('should work with valid maximum range', () => {
+    // This should not throw
+    expect(() => countEvens(1, 100)).not.toThrow();
+    expect(countEvens(100, 100)).toBe(1); // 100 is even
   });
 });
