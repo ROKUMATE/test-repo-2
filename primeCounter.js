@@ -19,8 +19,8 @@ function isPrime(num) {
 
 /**
  * Count prime numbers between a and b (inclusive)
- * @param {number} a - Start of range (1-10000)
- * @param {number} b - End of range (1-10000)
+ * @param {number} a - Start of range (1-100)
+ * @param {number} b - End of range (1-100)
  * @returns {number} - Count of prime numbers in range
  * @throws {Error} - If inputs are invalid
  */
@@ -34,8 +34,8 @@ function countPrimes(a, b) {
     throw new Error('Both a and b must be integers');
   }
 
-  if (a < 1 || a > 10000 || b < 1 || b > 10000) {
-    throw new Error('Both a and b must be between 1 and 10000');
+  if (a < 1 || a > 100 || b < 1 || b > 100) {
+    throw new Error('Both a and b must be between 1 and 100');
   }
 
   if (a > b) {
@@ -52,7 +52,79 @@ function countPrimes(a, b) {
   return count;
 }
 
+/**
+ * Count even numbers between a and b (inclusive)
+ * @param {number} a - Start of range (1-100)
+ * @param {number} b - End of range (1-100)
+ * @returns {number} - Count of even numbers in range
+ * @throws {Error} - If inputs are invalid
+ */
+function countEvens(a, b) {
+  // Validate inputs
+  if (typeof a !== 'number' || typeof b !== 'number') {
+    throw new Error('Both a and b must be numbers');
+  }
+
+  if (!Number.isInteger(a) || !Number.isInteger(b)) {
+    throw new Error('Both a and b must be integers');
+  }
+
+  if (a < 1 || a > 100 || b < 1 || b > 100) {
+    throw new Error('Both a and b must be between 1 and 100');
+  }
+
+  if (a > b) {
+    throw new Error('a must be less than or equal to b');
+  }
+
+  let count = 0;
+  for (let i = a; i <= b; i++) {
+    if (i % 2 === 0) {
+      count++;
+    }
+  }
+
+  return count;
+}
+
+/**
+ * Count odd numbers between a and b (inclusive)
+ * @param {number} a - Start of range (1-100)
+ * @param {number} b - End of range (1-100)
+ * @returns {number} - Count of odd numbers in range
+ * @throws {Error} - If inputs are invalid
+ */
+function countOdds(a, b) {
+  // Validate inputs
+  if (typeof a !== 'number' || typeof b !== 'number') {
+    throw new Error('Both a and b must be numbers');
+  }
+
+  if (!Number.isInteger(a) || !Number.isInteger(b)) {
+    throw new Error('Both a and b must be integers');
+  }
+
+  if (a < 1 || a > 100 || b < 1 || b > 100) {
+    throw new Error('Both a and b must be between 1 and 100');
+  }
+
+  if (a > b) {
+    throw new Error('a must be less than or equal to b');
+  }
+
+  let count = 0;
+  for (let i = a; i <= b; i++) {
+    if (i % 2 !== 0) {
+      count++;
+    }
+  }
+
+  return count;
+}
+
 module.exports = {
   isPrime,
   countPrimes,
+  countEvens,
+  countOdds,
 };
